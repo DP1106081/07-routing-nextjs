@@ -11,9 +11,14 @@ import SearchBox from '@/components/SearchBox/SearchBox';
 
 import Modal from '@/components/Modal/Modal';
 import NoteForm from '@/components/NoteForm/NoteForm';
+
+import type { NoteTag } from '@/types/note';
+interface NotesClientProps {
+  tag?: NoteTag;
+}
 const PER_PAGE = 12;
 
-export default function NotesClient() {
+export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -30,12 +35,13 @@ export default function NotesClient() {
   }
 
   const { data, isPending, isError, isFetching } = useQuery({
-    queryKey: ['notes', page, PER_PAGE, searchQuery],
+    queryKey: ['notes', page, PER_PAGE, searchQuery, tag],
     queryFn: () =>
       fetchNotes({
         page,
         perPage: PER_PAGE,
         search: searchQuery || undefined,
+        tag,
       }),
     placeholderData: keepPreviousData,
   });
