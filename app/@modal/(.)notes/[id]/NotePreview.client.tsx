@@ -40,9 +40,9 @@ export default function NotePreviewClient() {
 
   return (
     <Modal onClose={handleClose}>
-      {/* <button type="button" onClick={handleClose}>
+      <button type="button" onClick={handleClose}>
         ← Back to notes
-      </button> */}
+      </button>
       <main className={css.main}>
         <div className={css.container}>
           <div className={css.item}>
